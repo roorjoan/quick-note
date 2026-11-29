@@ -4,5 +4,5 @@ export class QuotaError extends E{constructor(m='Storage full.'){super('QUOTA_ER
 export class StorageUnavailableError extends E{constructor(m='Storage unavailable.'){super('STORAGE_UNAVAILABLE',m)}}
 export class CorruptDataError extends E{constructor(m='Saved data unreadable.'){super('CORRUPT_DATA',m)}}
 export class UnsupportedSchemaError extends E{constructor(m='Data from a newer version.'){super('UNSUPPORTED_SCHEMA',m)}}
-export class MigrationError extends E{constructor(m='Migration failed.'){super('MIGRATION_ERROR',m)}}
+export class MigrationError extends E{constructor(m='Failed.'){super('MIGRATION_ERROR',m)}}
 export class SessionError extends E{constructor(m='Session failed.'){super('SESSION_ERROR',m)}}
