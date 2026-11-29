@@ -438,3 +438,11 @@ With multiple developers:
 - [X] T099 Add a Cancel action to the label rename row that restores the original name in js/ui/dialogs.mjs per contracts/ui-contract.md (partial)
 - [X] T100 Restore the PALETTE constant export in js/config.mjs per plan:module-api (missing)
 - [X] T101 Restore focusSoon and restoreFocus helpers in js/ui/dom.mjs per plan:module-api (missing)
+
+---
+
+## Phase 16: Convergence
+
+- [X] T102 CRITICAL: restore happy-path and edge-case checks for sortNotes and partitionNotes in tests/notes.test.mjs per Constitution VI / plan:module-api (contradicts)
+- [X] T103 CRITICAL: add tests/validation.test.mjs with happy-path and edge-case checks for trimText, isValidColor and normalizeColor, and register it in tests/run.mjs and tests/browser.mjs per Constitution VI (missing)
+- [X] T104 Add tests/storage.test.mjs with fake local and IndexedDB adapters covering escalation, verified migration and quota mapping, and register it in tests/run.mjs and tests/browser.mjs per plan:contracts/storage-schema.md (missing)

@@ -74,3 +74,13 @@ test('display name falls back to content or Untitled note', () => {
   assertTrue(o({ title: '', content: 'x'.repeat(100) }).endsWith('…'), 'long content truncated');
 });
 
+
+test('sortNotes orders by modified time then id and partitionNotes splits pinned', () => {
+  const older = { ...sample('a'), updatedAt: '2026-11-29T09:00:00.000Z' };
+  const newer = { ...sample('b'), updatedAt: '2026-11-29T11:00:00.000Z', pinned: true };
+  assertDeepEqual(sortNotes([older, newer]).map((n) => n.id), ['b', 'a'], 'newest first');
+  assertDeepEqual(sortNotes([{ ...older, id: 'z' }, { ...older, id: 'a' }]).map((n) => n.id), ['a', 'z'], 'id tie-break');
+  const parts = partitionNotes([older, newer]);
+  assertDeepEqual(parts.pinned.map((n) => n.id), ['b']);
+  assertDeepEqual(parts.others.map((n) => n.id), ['a']);
+});
