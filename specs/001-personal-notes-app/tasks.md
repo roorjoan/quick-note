@@ -423,3 +423,18 @@ With multiple developers:
 - Stop at any checkpoint to validate story independently
 - Avoid vague tasks, same-file conflicts, and cross-story dependencies that break independence
 - Every constrained field in `data-model.md` is cited with its exact `Entity.field` in at least one implementing task; do not duplicate or restate its canonical constraint here
+
+---
+
+## Phase 15: Convergence
+
+- [X] T092 Move focus to the next card or the view heading after delete, archive, trash, and restore actions in js/app.mjs and js/ui/cards.mjs per NFR-003 / contracts/ui-contract.md (partial)
+- [X] T093 Restore isAvailable() checks in js/storage/local.mjs and js/storage/idb.mjs and wire them to the blocking storage error path in js/app.mjs per FR-063 (missing)
+- [X] T094 Make the note preview area open the inline editor in js/ui/cards.mjs while keeping the title button as the keyboard entry point per FR-015 / contracts/ui-contract.md (partial)
+- [X] T095 Add and maintain aria-pressed on pin and unpin buttons in js/ui/cards.mjs and js/ui/editor.mjs per NFR-004 / contracts/ui-contract.md (partial)
+- [X] T096 Keep the Empty trash button visible and set disabled=true when the trash is empty in js/app.mjs per US11/AC3 (partial)
+- [X] T097 Gate the authenticated app shell behind a storage availability check so disabled storage shows a blocking explanation in js/app.mjs and js/ui/render.mjs per FR-063 (partial)
+- [X] T098 Restore assignLabels and labelsForNote exports in js/domain/labels.mjs with happy-path and edge-case checks in tests/labels.test.mjs per plan:module-api (missing)
+- [X] T099 Add a Cancel action to the label rename row that restores the original name in js/ui/dialogs.mjs per contracts/ui-contract.md (partial)
+- [X] T100 Restore the PALETTE constant export in js/config.mjs per plan:module-api (missing)
+- [X] T101 Restore focusSoon and restoreFocus helpers in js/ui/dom.mjs per plan:module-api (missing)

@@ -1,5 +1,5 @@
 import { test, assertEqual, assertDeepEqual } from './assert.mjs';
-import { createLabel, renameLabel, deleteLabel, sortLabels } from '../js/domain/labels.mjs';
+import { createLabel, renameLabel, deleteLabel, assignLabels, labelsForNote, sortLabels } from '../js/domain/labels.mjs';
 import { z } from '../js/domain/validation.mjs';
 
 const now = '2026-11-29T10:00:00.000Z';
@@ -34,4 +34,11 @@ test('deleteLabel removes assignments but keeps notes', () => {
 test('sortLabels sorts alphabetically', () => {
   const sorted = sortLabels([{ name: 'Zulu' }, { name: 'Alpha' }, { name: 'Mike' }]);
   assertDeepEqual(sorted.map((l) => l.name), ['Alpha', 'Mike', 'Zulu']);
+});
+
+test('assignLabels deduplicates and labelsForNote resolves names', () => {
+  const note = assignLabels({ id: 'n1', labelIds: ['a'] }, ['a', 'a', 'b']);
+  assertDeepEqual(note.labelIds, ['a', 'b']);
+  const found = labelsForNote(note, [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }, { id: 'c', name: 'C' }]);
+  assertDeepEqual(found.map((l) => l.name), ['A', 'B']);
 });

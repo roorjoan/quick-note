@@ -34,7 +34,7 @@ Open <http://127.0.0.1:8080/tests/> for the browser runner. See `specs/001-perso
 ### Measured payload (2026-11-29)
 
 ```text
-JavaScript (runtime .mjs, tests excluded): 50,898 bytes  (< 51,200) ✅
+JavaScript (runtime .mjs, tests excluded): 50,622 bytes  (< 51,200) ✅
 CSS (css/styles.css): 8,324 bytes                         (< 20,480) ✅
 HTML (index.html): 1,049 bytes                            (< 10,240) ✅
 Third-party runtime requests: 0                                        ✅

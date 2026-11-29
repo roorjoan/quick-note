@@ -208,7 +208,7 @@ constitution v1.1.0 demo credential allowance: it grants no remote access, is sh
 by design, and the login view states that it is not real security. No migration is required for this
 product decision.
 
-**Measured at implementation (2026-11-29)**: JavaScript 50,898 bytes, CSS 8,324 bytes, HTML
+**Measured at implementation (2026-11-29)**: JavaScript 50,622 bytes, CSS 8,324 bytes, HTML
 1,049 bytes, third-party requests 0. All payload budgets pass (< 51,200 / < 20,480 / < 10,240).
 The reduction used only source cleanup and consistent token shortening across `js/` and
 `css/styles.css`; no dependency, build step, bundler, or minifier was introduced. Deployment
