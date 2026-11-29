@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>quick-note</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="wordmark">quick-note</span>
+    <span class="tagline">A small place for your thoughts.</span>
+  </header>
+
+  <div id="app-root">
+    <div id="boot" class="boot-panel">
+      <h1>quick-note</h1>
+      <p>Loading your notes…</p>
+      <p class="hint">Sign-in and note management require JavaScript.</p>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">
+      <p>JavaScript is required to sign in and manage notes. Your notes are stored locally in this browser.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/app.mjs"></script>
+</body>
+</html>

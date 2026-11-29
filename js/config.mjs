@@ -1,0 +1,2 @@
+export const SCHEMA_VERSION=1;export const COLOR_IDS=(['default','red','orange','yellow','green','teal','blue','purple','pink','gray']);export const LIMITS=({ title: 200, content: 20000, labelName: 50 });export const STORAGE=({localKey: 'quicknote.data.v1',markerKey: 'quicknote.backend.v1',sessionKey: 'quicknote.session.v1',maxNotes: 500,maxBytes: 1000000
+});export const TIMING=({ autosave: 500, search: 120 });export const CREDENTIALS=({ username: 'admin', password: 'Admin.123' });
