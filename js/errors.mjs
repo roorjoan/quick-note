@@ -1,8 +1,1 @@
-class E extends Error{constructor(c,m){super(m);this.code=c}}
-export class ValidationError extends E{constructor(f,m){super('VALIDATION_ERROR',m);this.field=f}}
-export class QuotaError extends E{constructor(m='Storage full.'){super('QUOTA_ERROR',m)}}
-export class StorageUnavailableError extends E{constructor(m='Storage unavailable.'){super('STORAGE_UNAVAILABLE',m)}}
-export class CorruptDataError extends E{constructor(m='Saved data unreadable.'){super('CORRUPT_DATA',m)}}
-export class UnsupportedSchemaError extends E{constructor(m='Data from a newer version.'){super('UNSUPPORTED_SCHEMA',m)}}
-export class MigrationError extends E{constructor(m='Failed.'){super('MIGRATION_ERROR',m)}}
-export class SessionError extends E{constructor(m='Session failed.'){super('SESSION_ERROR',m)}}
+class E extends Error{constructor(message,code){super(message);this.code=code}}export class ValidationError extends E{constructor(field,message){super(message,'VALIDATION');this.field=field}}export class QuotaError extends E{constructor(message='Storage is full. Export your notes, then delete some or empty the trash.'){super(message,'QUOTA_ERROR')}}export class StorageUnavailableError extends E{constructor(message='Browser storage is unavailable. Enable storage for this site and reload.'){super(message,'STORAGE_UNAVAILABLE')}}export class CorruptDataError extends E{constructor(message="We couldn't read your saved notes."){super(message,'CORRUPT_DATA')}}export class UnsupportedSchemaError extends E{constructor(message='This data was saved by a newer version of quick-note.'){super(message,'UNSUPPORTED_SCHEMA')}}export class MigrationError extends E{constructor(message='Moving your notes to larger storage failed. Your local copy was kept.'){super(message,'MIGRATION_ERROR')}}export class SessionError extends E{constructor(message='Invalid username or password.'){super(message,'SESSION_ERROR')}}

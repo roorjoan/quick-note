@@ -1,32 +1,151 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
-  <title>quick-note</title>
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>quick-note</title>
+<meta name="description" content="A fast, private, local-first note app.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <span class="wordmark">quick-note</span>
-    <span class="tagline">A small place for your thoughts.</span>
+<div id="app-root">
+  <a class="skip-link" href="#main-content">Skip to notes</a>
+  <header id="topbar" class="topbar">
+    <button id="menu-button" class="icon-button menu" type="button" data-a="g" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav" hidden>☰</button>
+    <span class="brand"><span class="brand-mark" aria-hidden="true">▤</span> <span class="brand-text">quick-note</span></span> <span class="tagline">A small place for your thoughts.</span>
+    <form id="search-form" class="search" role="search" hidden>
+      <label class="visually-hidden" for="search">Search notes</label>
+      <input id="search" type="search" placeholder="Search notes" autocomplete="off">
+      <button id="clear-search" class="btn small" type="button" data-a="c" hidden>Clear</button>
+    </form>
+    <div id="top-actions" class="top-actions" hidden>
+      <button class="btn small" type="button" data-a="X">Export</button>
+      <button class="btn small" type="button" data-a="q">Log out</button>
+    </div>
   </header>
 
-  <div id="app-root">
-    <div id="boot" class="boot-panel">
-      <h1>quick-note</h1>
-      <p>Loading your notes…</p>
-      <p class="hint">Sign-in and note management require JavaScript.</p>
-    </div>
-  </div>
+  <section id="boot" class="boot-panel" aria-labelledby="boot-title">
+    <h1 id="boot-title">Loading quick-note…</h1>
+    <p>This app needs JavaScript for sign-in and note management.</p>
+  </section>
 
-  <noscript>
-    <div class="noscript">
-      <p>JavaScript is required to sign in and manage notes. Your notes are stored locally in this browser.</p>
-    </div>
-  </noscript>
+  <section id="login-view" class="login-view" aria-labelledby="login-title" hidden>
+    <h1 id="login-title">Sign in</h1>
+    <p class="hint">Demo sign-in for local use only. This account is not real security.</p>
+    <form id="login-form" class="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Sign in</button>
+      <p id="login-error" class="inline-error" role="alert"></p>
+    </form>
+  </section>
 
-  <script type="module" src="js/app.mjs"></script>
+  <section id="app-view" hidden>
+    <nav id="primary-nav" aria-label="Primary">
+      <div class="nav-group">
+        <button class="nav-button" type="button" data-a="m" data-v="main">Notes</button>
+        <button class="nav-button" type="button" data-a="a" data-v="archive">Archive</button>
+        <button class="nav-button" type="button" data-a="t" data-v="trash">Trash</button>
+      </div>
+      <div id="label-list" class="nav-group" role="group" aria-label="Labels"></div>
+      <button class="btn small manage-labels" type="button" data-a="M">Manage labels</button>
+    </nav>
+
+    <main id="main-content">
+      <div class="view-head">
+        <h1 id="view-heading">Notes</h1>
+        <button id="empty-trash" class="btn small" type="button" data-a="E" hidden>Empty trash</button>
+      </div>
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="Filter by color"></div>
+
+      <div id="composer-host">
+        <button id="composer-trigger" class="composer-trigger" type="button" data-a="n">
+          <span class="composer-plus" aria-hidden="true">+</span> Take a note…
+        </button>
+        <form id="composer" class="composer" aria-label="New note" hidden>
+          <label class="visually-hidden" for="note-title">Title</label>
+          <input id="note-title" maxlength="200" placeholder="Title" autocomplete="off">
+          <label class="visually-hidden" for="note-content">Note</label>
+          <textarea id="note-content" maxlength="20000" rows="3" placeholder="Take a note…"></textarea>
+          <div class="composer-options">
+            <fieldset class="color-field">
+              <legend>Color</legend>
+              <label class="color-option"><input type="radio" name="note-color" value="default" checked><span class="swatch" data-c="default"></span>White</label>
+              <label class="color-option"><input type="radio" name="note-color" value="red"><span class="swatch" data-c="red"></span>Red</label>
+              <label class="color-option"><input type="radio" name="note-color" value="orange"><span class="swatch" data-c="orange"></span>Orange</label>
+              <label class="color-option"><input type="radio" name="note-color" value="yellow"><span class="swatch" data-c="yellow"></span>Yellow</label>
+              <label class="color-option"><input type="radio" name="note-color" value="green"><span class="swatch" data-c="green"></span>Green</label>
+              <label class="color-option"><input type="radio" name="note-color" value="teal"><span class="swatch" data-c="teal"></span>Teal</label>
+              <label class="color-option"><input type="radio" name="note-color" value="blue"><span class="swatch" data-c="blue"></span>Blue</label>
+              <label class="color-option"><input type="radio" name="note-color" value="purple"><span class="swatch" data-c="purple"></span>Purple</label>
+              <label class="color-option"><input type="radio" name="note-color" value="pink"><span class="swatch" data-c="pink"></span>Pink</label>
+              <label class="color-option"><input type="radio" name="note-color" value="gray"><span class="swatch" data-c="gray"></span>Gray</label>
+            </fieldset>
+            <fieldset class="label-field">
+              <legend>Labels</legend>
+              <div id="composer-labels" class="label-options"></div>
+            </fieldset>
+          </div>
+          <p id="title-count" class="counter" hidden></p>
+          <p id="content-count" class="counter" hidden></p>
+          <p id="composer-error" class="inline-error" role="alert"></p>
+          <p class="help">Saves automatically after 500 ms. Reloading before “Saved” can lose the last few keystrokes.</p>
+          <div class="form-actions">
+            <button class="btn primary" type="submit">Save</button>
+            <button class="btn" type="button" data-a="N">Close</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="recovery" class="recovery panel" hidden>
+        <h2>We couldn't read your saved notes.</h2>
+        <p id="recovery-message">Try loading again. Resetting deletes local notes only after you confirm.</p>
+        <div class="form-actions">
+          <button class="btn" type="button" data-a="V">Retry</button>
+          <button class="btn danger" type="button" data-a="z">Reset local data</button>
+        </div>
+      </div>
+
+      <div id="note-list" class="note-list"></div>
+      <div id="empty-state" class="empty-state" hidden></div>
+      <div id="status-region" class="status" role="status" aria-live="polite"></div>
+      <div id="error-region" class="error-region" role="alert"></div>
+    </main>
+  </section>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog-body">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="form-actions">
+        <button id="confirm-cancel" class="btn" type="button">Cancel</button>
+        <button id="confirm-accept" class="btn danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="label-dialog" class="dialog" aria-labelledby="label-dialog-title">
+    <div class="dialog-body">
+      <h2 id="label-dialog-title">Manage labels</h2>
+      <form id="new-label-form" class="inline-form">
+        <label class="visually-hidden" for="new-label">New label</label>
+        <input id="new-label" maxlength="50" placeholder="New label" autocomplete="off">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <p id="label-error" class="inline-error" role="alert"></p>
+      <ul id="label-manager-list" class="label-manager-list"></ul>
+      <div class="form-actions">
+        <button id="label-dialog-close" class="btn" type="button">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+</div>
+<noscript><p class="noscript">quick-note needs JavaScript for sign-in and note management. Enable JavaScript and reload this page.</p></noscript>
+<script type="module" src="js/app.mjs"></script>
 </body>
 </html>

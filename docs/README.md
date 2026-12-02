@@ -31,18 +31,18 @@ node tests/run.mjs
 
 Open <http://127.0.0.1:8080/tests/> for the browser runner. See `specs/001-personal-notes-app/quickstart.md` for the full smoke-test checklist, including storage migration, quota, corruption, accessibility, and performance scenarios.
 
-### Measured payload (2026-11-29)
+### Measured payload (2026-12-02)
 
 ```text
-JavaScript (runtime .mjs, tests excluded): 51,196 bytes  (< 51,200) ✅
-CSS (css/styles.css): 9,259 bytes                         (< 20,480) ✅
-HTML (index.html): 1,049 bytes                            (< 10,240) ✅
+JavaScript (runtime .mjs, tests excluded): 50,906 bytes  (< 51,200) ✅
+CSS (css/styles.css): 12,665 bytes                        (< 20,480) ✅
+HTML (index.html): 8,530 bytes                            (< 10,240) ✅
 Third-party runtime requests: 0                                        ✅
 ```
 
-All payload budgets now pass. The reduction was done by shortening non-normative strings, removing
-unused exports and dead code, and compacting class/attribute tokens consistently in `js/` and
-`css/styles.css`. No dependency, build step, bundler, or minifier was introduced.
+All payload budgets pass. The app was rebuilt from scratch with compact ES modules, DOM APIs
+instead of HTML strings, and a Keep-style dark interface. No dependency, build step, bundler, or
+minifier was introduced.
 
 ## Deploy
 
